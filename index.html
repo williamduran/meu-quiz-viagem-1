@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz de Viagem - Agência ViajaMais</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            max-width: 600px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        h1 {
+            color: #007bff;
+        }
+        .question {
+            margin: 20px 0;
+        }
+        .buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #007bff;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            display: none;
+            margin-top: 20px;
+        }
+        #whatsapp-link {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 20px;
+            background-color: #25d366;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        #whatsapp-link:hover {
+            background-color: #128c7e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Descubra a Viagem dos Seus Sonhos! ✈️</h1>
+        <p>Responda a 5 perguntas rápidas para qualificarmos sua viagem ideal. No final, entraremos em contato via WhatsApp!</p>
+        <div id="quiz">
+            <div class="question" id="q1">
+                <h3>1. Qual tipo de destino você prefere?</h3>
+                <div class="buttons">
+                    <button onclick="nextQuestion(1, 'Praia')">Praia</button>
+                    <button onclick="nextQuestion(1, 'Montanha')">Montanha</button>
+                </div>
+            </div>
+            <div class="question" id="q2" style="display: none;">
+                <h3>2. Qual é o seu orçamento aproximado para a viagem?</h3>
+                <div class="buttons">
+                    <button onclick="nextQuestion(2, 'Baixo (até R$ 2.000)')">Baixo (até R$ 2.000)</button>
+                    <button onclick="nextQuestion(2, 'Alto (acima de R$ 5.000)')">Alto (acima de R$ 5.000)</button>
+                </div>
+            </div>
+            <div class="question" id="q3" style="display: none;">
+                <h3>3. Qual duração da viagem você prefere?</h3>
+                <div class="buttons">
+                    <button onclick="nextQuestion(3, 'Curta (até 7 dias)')">Curta (até 7 dias)</button>
+                    <button onclick="nextQuestion(3, 'Longa (mais de 15 dias)')">Longa (mais de 15 dias)</button>
+                </div>
+            </div>
+            <div class="question" id="q4" style="display: none;">
+                <h3>4. Com quem você vai viajar?</h3>
+                <div class="buttons">
+                    <button onclick="nextQuestion(4, 'Sozinho')">Sozinho</button>
+                    <button onclick="nextQuestion(4, 'Com família ou amigos')">Com família ou amigos</button>
+                </div>
+            </div>
+            <div class="question" id="q5" style="display: none;">
+                <h3>5. Você prefere viagens nacionais ou internacionais?</h3>
+                <div class="buttons">
+                    <button onclick="nextQuestion(5, 'Nacionais')">Nacionais</button>
+                    <button onclick="nextQuestion(5, 'Internacionais')">Internacionais</button>
+                </div>
+            </div>
+        </div>
+        <div id="result">
+            <h3>Obrigado por responder! Aqui estão suas respostas:</h3>
+            <p id="answers"></p>
+            <p>Clique abaixo para falar conosco no WhatsApp e receber uma proposta personalizada! 🌍</p>
+            <a id="whatsapp-link" href="#" target="_blank">Falar no WhatsApp</a>
+        </div>
+    </div>
+
+    <script>
+        let currentQuestion = 1;
+        let answers = {};
+
+        function nextQuestion(questionNumber, answer) {
+            answers[`q${questionNumber}`] = answer;
+            document.getElementById(`q${questionNumber}`).style.display = 'none';
+            currentQuestion++;
+            if (currentQuestion <= 5) {
+                document.getElementById(`q${currentQuestion}`).style.display = 'block';
+            } else {
+                showResult();
+            }
+        }
+
+        function showResult() {
+            document.getElementById('quiz').style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+            let answersText = '';
+            for (let i = 1; i <= 5; i++) {
+                answersText += `Pergunta ${i}: ${answers[`q${i}`]}<br>`;
+            }
+            document.getElementById('answers').innerHTML = answersText;
+            
+            // Substitua '5511999999999' pelo número real do WhatsApp da agência (formato internacional sem +)
+            const whatsappNumber = '5511999999999'; // Exemplo: 55 11 99999-9999
+            const message = encodeURIComponent(`Olá! Completei o quiz da Agência ViajaMais. Minhas respostas:\n${answersText.replace(/<br>/g, '\n')}Aguardo proposta! ✈️`);
+            document.getElementById('whatsapp-link').href = `https://wa.me/${whatsappNumber}?text=${message}`;
+        }
+    </script>
+</body>
+</html>
